@@ -1,0 +1,170 @@
+
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:40px 20px;
+    overflow:hidden;
+    text-align:center;
+    position:relative;
+    color:#fff;
+
+    background:linear-gradient(
+        135deg,
+        #161616 0%,
+        #252525 100%
+    );
+}
+
+/* Fundo decorativo */
+
+.background-shape{
+    position:fixed;
+    width:280px;
+    height:280px;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:.25;
+    z-index:-1;
+}
+
+.background-shape:first-child{
+    background:#8d7c6c;
+    top:40px;
+    left:-120px;
+}
+
+.background-shape:last-child{
+    background:#5c4f45;
+    bottom:40px;
+    right:-120px;
+}
+
+
+/* Card */
+
+main{
+    width:100%;
+    max-width:450px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    background:rgba(140,122,107,.35);
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:30px;
+
+    padding:45px 35px;
+
+    box-shadow:
+        0 30px 60px rgba(0,0,0,.35),
+        inset 0 1px 1px rgba(255,255,255,.15);
+
+    animation:fadeIn .5s ease;
+}
+
+/* Título */
+
+h1{
+    font-size:2rem;
+    font-weight:700;
+    margin-bottom:25px;
+}
+
+/* Nota */
+
+.note{
+    font-size:4rem;
+    font-weight:700;
+    color:#ece4dc;
+    margin:20px 0 30px;
+}
+
+/* Opções */
+
+.options{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+/* Botões */
+
+button{
+    width:100%;
+
+    padding:18px 22px;
+
+    border:none;
+    border-radius:40px;
+
+    background:#8d7c6c;
+    color:#fff;
+
+    font-size:17px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:0 8px 18px rgba(0,0,0,.15);
+}
+
+button:hover{
+    background:#786657;
+    transform:translateY(-4px);
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+/* Estados */
+
+.correct{
+    background:#4caf50 !important;
+}
+
+.wrong{
+    background:#d64545 !important;
+}
+
+/* Animação */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* Responsivo */
+
+@media(max-width:600px){
+
+    main{
+        padding:35px 25px;
+    }
+
+    .note{
+        font-size:3rem;
+    }
+
+    button{
+        font-size:16px;
+        padding:16px;
+    }
+
+}

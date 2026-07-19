@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Manrope', sans-serif;
+    }
+
+    /* Logo */
+.logo{
+    margin:50px auto 20px;
+    display:block;
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    object-fit:cover;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+
+    /* Titulo */
+    h1{
+    text-align:center;
+
+    color:#fff;
+
+    font-size:2.4rem;
+
+    font-weight:700;
+
+    margin-bottom:8px;
+
+}
+
+    /* Botão de voltar */
+.btn-back{
+    position:fixed;
+    top:20px;
+    left:20px;
+    padding:10px 16px;
+    font-size:15px;
+    font-weight:600;
+    background:#8d7c6c;
+    color:#fff;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    text-decoration:none;
+    z-index:1000;
+    transition:.3s;
+    box-shadow:0 8px 18px rgba(0,0,0,.18);
+}
+
+.btn-back:hover{
+    background:#786657;
+    transform:translateY(-2px);
+}
+
+
+    /* Rodapé */
+footer{
+    margin-top:50px;
+    color:#ece4dc;
+    font-size:.9rem;
+    opacity:.75;
+    text-align:center;
+}
+
+@media(max-width:600px){
+
+    h1{
+        font-size:2rem;
+    }
+
+    .logo{
+        width:120px;
+        height:120px;
+    }
+
+    .btn-back{
+        padding:8px 14px;
+        font-size:14px;
+    }
+}

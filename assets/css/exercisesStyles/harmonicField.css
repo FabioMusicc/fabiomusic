@@ -1,0 +1,220 @@
+
+
+body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    padding:30px;
+
+    background:linear-gradient(
+        135deg,
+        #161616 0%,
+        #252525 100%
+    );
+
+    color:#fff;
+    text-align:center;
+    overflow:hidden;
+    position:relative;
+}
+
+/* Fundo decorativo */
+
+.background-shape{
+    position:fixed;
+    width:280px;
+    height:280px;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:.25;
+    z-index:-1;
+}
+
+.background-shape:first-child{
+    background:#8d7c6c;
+    top:40px;
+    left:-120px;
+}
+
+.background-shape:last-child{
+    background:#5c4f45;
+    bottom:40px;
+    right:-120px;
+}
+
+
+
+/* Card */
+
+main{
+
+    width:100%;
+    max-width:450px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    padding:45px 35px;
+
+    background:rgba(140,122,107,.35);
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:30px;
+
+    box-shadow:
+        0 30px 60px rgba(0,0,0,.35),
+        inset 0 1px 1px rgba(255,255,255,.15);
+
+    animation:fadeIn .5s ease;
+}
+
+/* Título */
+
+h2{
+    font-size:2rem;
+    font-weight:700;
+    margin-bottom:25px;
+}
+
+/* Contador */
+
+#contador{
+    font-size:72px;
+    font-weight:700;
+    line-height:1;
+    margin:20px 0;
+}
+
+/* Grau */
+
+#acorde{
+    font-size:44px;
+    font-weight:700;
+    color:#ece4dc;
+
+    min-height:52px;
+
+    margin:10px 0 35px;
+}
+
+/* Grupo de botões */
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    width:100%;
+    flex-wrap:wrap;
+}
+
+/* Botões */
+
+button{
+
+    flex:1;
+    min-width:140px;
+
+    padding:16px 28px;
+
+    border:none;
+    border-radius:40px;
+
+    font-size:17px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    color:#fff;
+
+    box-shadow:0 8px 18px rgba(0,0,0,.15);
+}
+
+button:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+    transform:none !important;
+    box-shadow:none;
+}
+
+/* Iniciar */
+
+#start{
+    background:#8d7c6c;
+}
+
+#start:hover:not(:disabled){
+    background:#786657;
+    transform:translateY(-4px);
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+/* Parar */
+
+#stop{
+    background:#5c4f45;
+}
+
+#stop:hover:not(:disabled){
+    background:#4d4139;
+    transform:translateY(-4px);
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+
+
+
+/* Animação */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* Responsivo */
+
+@media(max-width:600px){
+
+    main{
+        padding:35px 25px;
+    }
+
+    h2{
+        font-size:1.7rem;
+    }
+
+    #contador{
+        font-size:60px;
+    }
+
+    #acorde{
+        font-size:36px;
+        min-height:44px;
+    }
+
+    .buttons{
+        flex-direction:column;
+    }
+
+    button{
+        width:100%;
+        min-width:100%;
+        font-size:16px;
+        padding:16px;
+    }
+
+}

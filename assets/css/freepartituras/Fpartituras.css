@@ -1,0 +1,388 @@
+
+body {
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background:
+    linear-gradient(
+        135deg,
+        #161616 0%,
+        #252525 100%
+    );
+
+    color: #fff;
+
+    padding: 40px 20px;
+
+    overflow-y: auto;
+}
+
+/* TITULO */
+
+h1 {
+    margin-bottom:8px;
+}
+
+
+
+/* TEXTO */
+
+p {
+
+    color:#ece4dc;
+
+    opacity:.9;
+
+    margin-bottom:30px;
+
+    text-align:center;
+
+}
+
+
+
+/* BUSCA */
+
+.search-container {
+
+    display:flex;
+
+    align-items:center;
+
+    background:
+
+    rgba(140,122,107,.35);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:40px;
+
+    padding:12px 18px;
+
+    width:100%;
+
+    max-width:400px;
+
+    margin-bottom:30px;
+
+    border:
+
+    1px solid rgba(255,255,255,.15);
+
+}
+
+
+.search-container input {
+
+    flex:1;
+
+    background:transparent;
+
+    border:none;
+
+    color:white;
+
+    font-size:1rem;
+
+    outline:none;
+
+}
+
+
+.search-container input::placeholder {
+
+    color:#ddd;
+
+}
+
+
+.search-container button {
+
+    background:none;
+
+    border:none;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:1.2rem;
+
+    transition:.3s;
+
+}
+
+
+.search-container button:hover {
+
+    transform:scale(1.15);
+
+    color:#d8c3af;
+
+}
+
+
+
+/* LISTA */
+
+ul {
+
+    list-style:none;
+
+    width:100%;
+
+    max-width:500px;
+
+}
+
+
+
+li {
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:
+
+    rgba(140,122,107,.25);
+
+    backdrop-filter:blur(18px);
+
+    padding:16px 20px;
+
+    border-radius:20px;
+
+    margin-bottom:14px;
+
+    border:
+
+    1px solid rgba(255,255,255,.12);
+
+    transition:.35s;
+
+}
+
+
+
+li:hover {
+
+    background:
+
+    rgba(140,122,107,.4);
+
+    transform:translateY(-3px);
+
+}
+
+
+
+/* TITULO DAS MUSICAS */
+
+.music-title {
+
+    font-weight:600;
+
+    text-transform:capitalize;
+
+    letter-spacing:.5px;
+
+    cursor:pointer;
+
+}
+
+
+.music-item > .music-title:hover {
+
+    color:#d8c3af;
+
+}
+
+
+
+/* LISTA DE INSTRUMENTOS */
+
+.music-item {
+
+    flex-direction:column;
+
+    align-items:stretch;
+
+}
+
+
+
+.instr-list {
+
+    margin-top:10px;
+
+    padding:0;
+
+    transition:max-height .3s ease, opacity .3s ease;
+
+    opacity:0;
+
+    overflow:hidden;
+
+    max-height:0;
+
+}
+
+
+
+.instr-list.open {
+
+    opacity:1;
+
+}
+
+
+
+.instr-list li {
+
+    margin:8px 0;
+
+    background:
+
+    rgba(255,255,255,.08);
+
+    padding:12px 16px;
+
+    border-radius:14px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+}
+
+
+
+.instr-list li span {
+
+    font-weight:500;
+
+}
+
+
+
+/* PDF */
+
+.pdf-icon-link i {
+
+    color:#ff5a5a;
+
+    font-size:1.4rem;
+
+    transition:.3s;
+
+}
+
+
+
+.pdf-icon-link:hover i {
+
+    transform:scale(1.15);
+
+    color:#ff8c8c;
+
+}
+
+
+
+/* CARREGAMENTO */
+
+#lista-pdfs div {
+
+    font-size:1.1rem;
+
+    letter-spacing:1px;
+
+    animation:fade 1s ease-in-out infinite alternate;
+
+}
+
+
+
+@keyframes fade {
+
+    from {
+        opacity:.4;
+    }
+
+    to {
+        opacity:1;
+    }
+
+}
+
+
+
+
+
+/* FORMAS DE FUNDO */
+
+.background-shape {
+
+    position:fixed;
+
+    width:250px;
+
+    height:250px;
+
+    border-radius:50%;
+
+    filter:blur(100px);
+
+    opacity:.25;
+
+    z-index:-1;
+
+}
+
+
+
+.background-shape:first-child {
+
+    background:#8d7c6c;
+
+    top:50px;
+
+    left:-100px;
+
+}
+
+
+
+.background-shape:last-child {
+
+    background:#b89f87;
+
+    bottom:50px;
+
+    right:-100px;
+
+}
+
+
+
+/* RESPONSIVO */
+
+@media(max-width:600px){
+
+    li {
+        font-size:.9rem;
+    }
+
+
+    .search-container {
+        max-width:100%;
+    }
+
+}

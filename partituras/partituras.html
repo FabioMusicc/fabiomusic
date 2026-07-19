@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Partituras</title>
+
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/partituras/partituras.css">
+
+    <link rel="icon" href="../assets/img/favicon.ico" type="image/x-icon">
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+
+<body>
+
+    <!-- Fundo -->
+    <div class="background-shape"></div>
+    <div class="background-shape"></div>
+
+    <!-- Botão Voltar -->
+    <a href="../index.html" class="btn-back">
+        <i class="bi bi-arrow-left"></i>
+        Voltar
+    </a>
+
+    <!-- Conteúdo -->
+    <main>
+
+        <h1>Partituras</h1>
+
+        <p class="subtitle">
+            Escolha uma partitura disponível.
+        </p>
+
+        <!-- Pesquisa -->
+        <input
+            type="text"
+            id="pesquisa"
+            placeholder="Pesquisar música ou artista...">
+
+        <!-- Filtros -->
+        <div class="filtros">
+
+            <button class="filtro ativo" data-categoria="Todos">
+                Todos
+            </button>
+
+            <button class="filtro" data-categoria="Piano">
+                🎹 Piano
+            </button>
+
+            <button class="filtro" data-categoria="Cordas">
+                🎻 Cordas
+            </button>
+
+            <button class="filtro" data-categoria="Madeiras">
+                🎷 Madeiras
+            </button>
+
+            <button class="filtro" data-categoria="Metais">
+                🎺 Metais
+            </button>
+
+            <button class="filtro" data-categoria="Voz">
+                🎤 Voz
+            </button>
+
+            <button class="filtro" data-categoria="Percussão">
+                🥁 Percussão
+            </button>
+
+        </div>
+
+        <!-- Lista das partituras -->
+        <div id="lista"></div>
+
+    </main>
+
+    <!-- Rodapé -->
+    <div id="footer"></div>
+
+  <script src="../assets/js/footer.js"></script>
+
+    <!-- JavaScript -->
+    <script src="../assets/js/partituras/partituras.js" defer></script>
+
+</body>
+
+</html>

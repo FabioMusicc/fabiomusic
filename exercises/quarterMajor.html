@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/exercisesStyles/quarterMajor.css">
+    <link rel="icon" href="../assets/img/favicon.ico" type="image/x-icon">
+
+    <title>Quarto Grau da Escala Maior</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+<div class="background-shape"></div>
+<div class="background-shape"></div>
+
+<a href="../exercises/exercisesIndex.html" class="btn-back">
+    <i class="bi bi-arrow-left"></i>
+    Voltar
+</a>
+
+<main>
+
+    <h1>Qual é a quarta dessa nota?</h1>
+
+    <div class="note" id="questionNote"></div>
+
+    <div class="options" id="optionsContainer"></div>
+
+</main>
+
+<div id="footer"></div>
+
+<script src="../assets/components/footer.html"></script>
+
+<script>
+
+const cycleOfFourths = Object.freeze([
+    "C",
+    "F",
+    "Bb",
+    "Eb",
+    "Ab",
+    "Db",
+    "Gb",
+    "B",
+    "E",
+    "A",
+    "D",
+    "G"
+]);
+
+const questionNote = document.getElementById("questionNote");
+const optionsContainer = document.getElementById("optionsContainer");
+
+function shuffle(array){
+
+    for(let i=array.length-1;i>0;i--){
+
+        const j=Math.floor(Math.random()*(i+1));
+
+        [array[i],array[j]]=[array[j],array[i]];
+
+    }
+
+    return array;
+
+}
+
+function getFourth(note){
+
+    const index=cycleOfFourths.indexOf(note);
+
+    return cycleOfFourths[(index+1)%cycleOfFourths.length];
+
+}
+
+function disableButtons(){
+
+    document.querySelectorAll(".option").forEach(button=>{
+
+        button.disabled=true;
+
+    });
+
+}
+
+function checkAnswer(button,answer,correct){
+
+    disableButtons();
+
+    button.classList.add(
+
+        answer===correct ? "correct" : "wrong"
+
+    );
+
+    setTimeout(nextQuestion,1000);
+
+}
+
+function renderOptions(options,correct){
+
+    optionsContainer.replaceChildren();
+
+    options.forEach(option=>{
+
+        const button=document.createElement("button");
+
+        button.className="option";
+
+        button.type="button";
+
+        button.textContent=option;
+
+        button.addEventListener("click",()=>{
+
+            checkAnswer(button,option,correct);
+
+        });
+
+        optionsContainer.appendChild(button);
+
+    });
+
+}
+
+function nextQuestion(){
+
+    const currentNote=cycleOfFourths[
+        Math.floor(Math.random()*cycleOfFourths.length)
+    ];
+
+    const correctAnswer=getFourth(currentNote);
+
+    questionNote.textContent=currentNote;
+
+    const wrongOptions=shuffle(
+
+        cycleOfFourths.filter(note=>
+
+            note!==currentNote &&
+            note!==correctAnswer
+
+        )
+
+    ).slice(0,3);
+
+    renderOptions(
+
+        shuffle([
+
+            correctAnswer,
+            ...wrongOptions
+
+        ]),
+
+        correctAnswer
+
+    );
+
+}
+
+nextQuestion();
+
+</script>
+
+</body>
+</html>
